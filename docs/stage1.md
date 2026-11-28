@@ -79,3 +79,4 @@ WHERE table_schema = 'public'
 GROUP BY table_name
 ORDER BY table_name;
 ````
+<img width="901" height="548" alt="image" src="https://github.com/user-attachments/assets/d68e1734-76d8-4ee1-b7a2-51bcc1d7a289" />
