@@ -1,3 +1,4 @@
+# Stage 1 – Database schema
 I am using DBeaver. First,I am create a database
 
 <img width="945" height="700" alt="image" src="https://github.com/user-attachments/assets/fb550dad-a559-4658-8f57-799858b5ba2b" />
@@ -6,7 +7,7 @@ Now I start creating tables. First, I create the tables that other tables will p
 
 <img width="945" height="694" alt="image" src="https://github.com/user-attachments/assets/d887c506-d73c-4cee-81c7-7888729416f9" />
 
-```
+````sql
 CREATE TABLE klienci(
 klient_id integer PRIMARY KEY,
 imie text NOT NULL,
@@ -54,17 +55,27 @@ produkt_id integer NOT NULL REFERENCES produkty(produkt_id),
 data_zwrotu date NOT NULL ,
 powod text
 );
-```
+````
 
 After creating the tables, the shop asked to store product descriptions. Instead of dropping and recreating „produkty”, I added the column with ALTER TABLE, because in a real database the table would already contain data.
-<img width="875" height="109" alt="image" src="https://github.com/user-attachments/assets/33e7855a-d153-4b7e-a007-5ce66f0fc79e" />
-
+````sql
+ALTER TABLE produkty ADD COLUMN opis text;
+````
 
 Indexes make searching and joining tables faster. I add them on foreign key columns because I will often join tables by these columns.
+````sql
+-- Find orders of one client faster
+CREATE INDEX idx_zamowienia_klient ON zamowienia(klient_id);
 
-<img width="779" height="178" alt="image" src="https://github.com/user-attachments/assets/94cffc86-1def-4261-be7b-92a1d3027765" />
-
+-- Find items of one order faster
+CREATE INDEX idx_pozycje_zamowienie ON pozycje(zamowienie_id);
+````
 
 To verify the schema, I counted the columns in each table using information_schema.columns. The result matched the expected structure: klienci 8,produkty 6, zamowienia 7, pozycje 5, zwroty 5.
-
-<img width="901" height="548" alt="image" src="https://github.com/user-attachments/assets/e0175e6d-cb2b-44d8-a27a-ab0615bf7a6d" />
+````sql
+SELECT table_name, COUNT(*) AS kolumny
+FROM information_schema.columns
+WHERE table_schema = 'public'
+GROUP BY table_name
+ORDER BY table_name;
+````
