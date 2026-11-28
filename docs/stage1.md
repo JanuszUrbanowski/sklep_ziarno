@@ -1,9 +1,9 @@
 # Stage 1 – Database schema
-I am using DBeaver. First,I am create a database
+I am using DBeaver. First, I am create a database
 
 <img width="945" height="700" alt="image" src="https://github.com/user-attachments/assets/fb550dad-a559-4658-8f57-799858b5ba2b" />
 
-Now I start creating tables. First, I create the tables that other tables will point wih a foreign key. That is why I start with the clients table. I opened the file with client data to check which columns I need. I will do the same steps for every table, so I will not describe them again.
+Now I start creating tables. First, I create the tables that other tables will point with a foreign key. That is why I start with the clients table. I open the file with client data to check which columns I need. I will do the same steps for every table, so I will not describe them again.
 
 <img width="945" height="694" alt="image" src="https://github.com/user-attachments/assets/d887c506-d73c-4cee-81c7-7888729416f9" />
 
@@ -57,7 +57,7 @@ powod text
 );
 ````
 
-After creating the tables, the shop asked to store product descriptions. Instead of dropping and recreating „produkty”, I added the column with ALTER TABLE, because in a real database the table would already contain data.
+After creating the tables, the shop asked to store product descriptions. Instead of dropping and recreating 'produkty', I added the column with ALTER TABLE, because in a real database the table would already contain data.
 ````sql
 ALTER TABLE produkty ADD COLUMN opis text;
 ````
@@ -71,7 +71,7 @@ CREATE INDEX idx_zamowienia_klient ON zamowienia(klient_id);
 CREATE INDEX idx_pozycje_zamowienie ON pozycje(zamowienie_id);
 ````
 
-To verify the schema, I counted the columns in each table using information_schema.columns. The result matched the expected structure: klienci 8,produkty 6, zamowienia 7, pozycje 5, zwroty 5.
+To verify the schema, I counted the columns in each table using 'information_schema.columns'. The result matched the expected structure: klienci 8,produkty 6, zamowienia 7, pozycje 5, zwroty 5.
 ````sql
 SELECT table_name, COUNT(*) AS kolumny
 FROM information_schema.columns
