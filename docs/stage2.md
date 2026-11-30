@@ -61,6 +61,9 @@ DELETE FROM produkty
 WHERE produkt_id=54;
 
 ```
+
+<img width="653" height="415" alt="image" src="https://github.com/user-attachments/assets/c63403c2-3695-4c05-8cd4-31b66b2bccec" />
+
 ## Copy of cancelled orders
 
 The shop wanted to look at cancelled orders separately, so I created a new table 'zamowienia_anulowane' with a copy of these orders using CREATE TABLE AS.
