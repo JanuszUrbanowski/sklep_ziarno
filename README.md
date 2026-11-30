@@ -29,7 +29,7 @@ The 'zamowienia'  table has no order value column. Revenue is calculated from 'p
 
 **Preparation**
 - Stage 1 – building the database: tables, keys, constraints and indexes -> [details](docs/stage1.md)
-- Stage 2 – loading data from CSV files, practising INSERT, UPDATE and DELETE
+- Stage 2 – loading data from CSV files, practising INSERT, UPDATE and DELETE -> [details](docs/stage2.md)
 
 **Data quality**
 - Stage 3 – exploring the data and looking for quality issues
