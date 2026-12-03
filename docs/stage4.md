@@ -78,3 +78,62 @@ products are divided into the three price ranges. The screenshot
 shows only the first rows. The most expensive products are in the
 "powyżej 200zł" group.
 
+### Dates
+
+Now I prepared date columns for the analysis. For each order I show
+the year, the month and the day of the week. For each customer I
+calculate how many days they have been with us on 31 December 2025.
+
+```sql
+SELECT zamowienie_id, data_zamowienia,
+	EXTRACT(YEAR FROM data_zamowienia) AS rok,
+    EXTRACT(MONTH FROM data_zamowienia) AS miesiac,
+	EXTRACT(ISODOW FROM data_zamowienia) AS dzien_tygodnia
+FROM zamowienia
+ORDER BY zamowienie_id;
+```
+<img width="940" height="563" alt="image" src="https://github.com/user-attachments/assets/6f4e00b2-08cc-4b36-b81e-8774e6d0d7b1" />
+
+
+```sql
+SELECT klient_id,imie,nazwisko, DATE '2025-12-31'-data_rejestracji AS dni_jako_klient
+from klienci
+WHERE data_rejestracji IS NOT NULL;
+```
+
+<img width="676" height="572" alt="image" src="https://github.com/user-attachments/assets/13adf2af-1f71-4e5e-8249-fe203fa6f401" />
+
+### Text
+
+Now I checked the customer emails. For each customer I show the email
+in lower case and only the domain.
+
+```sql
+-- I use LOWER to change the email to lower case, and SPLIT_PART
+-- to take the part after the "@".
+SELECT email,
+	   LOWER(email) AS email_male_litery,
+	   SPLIT_PART(LOWER(email),'@',2) AS domena
+FROM klienci;
+```
+<img width="707" height="590" alt="image" src="https://github.com/user-attachments/assets/a1f1678f-84cb-4963-ac11-e12914149e8a" />
+
+
+### Numbers
+
+Now I calculated the price of each product after a 10% discount.
+
+```sql
+-- I use ROUND to round the result to 2 decimal places (grosze).
+SELECT produkt_id,nazwa,cena_katalogowa,ROUND(cena_katalogowa*0.90,2) AS cena_po_rabacie
+FROM produkty;
+```
+
+<img width="840" height="588" alt="image" src="https://github.com/user-attachments/assets/5dd146f8-2bf7-40bc-b8db-c6a674e89ecb" />
+
+
+### Summary of Stage 4
+
+I cleaned the city names (10 different cities now) and prepared new
+columns for the analysis: price ranges, date parts, customer
+tenure, email domains and prices after a 10% discount.
