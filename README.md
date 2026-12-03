@@ -32,8 +32,8 @@ The 'zamowienia'  table has no order value column. Revenue is calculated from 'p
 - Stage 2 – loading data from CSV files, practising INSERT, UPDATE and DELETE -> [details](docs/stage2.md)
 
 **Data quality**
-- Stage 3 – exploring the data and looking for quality issues
-- Stage 4 – cleaning the data
+- Stage 3 – exploring the data and looking for quality issues [details](stage_3/README.md)
+- Stage 4 – cleaning the data [details](stage_4/README.md)
 
 **Analysis**
 - Stage 5 – calculating first statistics
