@@ -27,6 +27,7 @@ HAVING count(*)>200;
 ```
 <img width="325" height="287" alt="image" src="https://github.com/user-attachments/assets/47de7f0e-a455-4ea9-bff2-967bcac91034" />
 
+Warszawa has 1,477 customers, which is more than any other city.
 
 ### Prices by category
 
@@ -88,7 +89,7 @@ ORDER BY ilosc DESC;
 
 ### Customers with more than 10 orders
 
-My task is to find how many customers placed more than 10 orders. That is why I used GROUP BY on the customer and HAVING COUNT(*) > 10.
+My task is to find how many customers placed more than 10 orders. That is why I used GROUP BY on the customer and HAVING COUNT(*) > 10. This gives me a list of these customers, so I put it in a subquery and count the rows with COUNT(*) to get one number.
 
 ```sql
 SELECT count (*) AS klienci_z_ponad_10_zamowieniami
