@@ -134,3 +134,12 @@ WHERE zamowienie_id IN (
 <img width="267" height="63" alt="image" src="https://github.com/user-attachments/assets/0ff68eb8-d747-4e1f-8551-54593598080e" />
 
 The total revenue for both years is 4,979,368.84 zł, which is equal to the sum from Question 1 (1,830,117.76 zł + 3,149,251.08 zł). The JOINs did not duplicate any rows.
+
+
+## Summary
+
+- **Revenue:** revenue grew by 72%, from 1,830,117.76 zł in 2024 to 3,149,251.08 zł in 2025. The growth comes mostly from more orders (from 7,177 to 11,919), not from bigger orders (average order value: 255.00 zł → 264.22 zł).
+- **Categories:** **Kawa ziarnista** had the highest revenue in 2025, just before **Ekspresy**. Together they make about 63% of total revenue.
+- **Best customers:** the top customer in 2025 was Szymon Szymański from Gdańsk, who spent 8,075.40 zł.
+- **Returns:** **Ekspresy** have by far the highest return rate (13.5%), about four times more than any other category. The most common reason is (powód).
+- **Control:** the revenue calculated without JOINs matches the main result, so no rows were duplicated.
