@@ -1,12 +1,11 @@
-## Stage 4: Cleaning the data
+# Stage 4 – Cleaning the data
 
-In this stage I fix the cities written in several ways and prepare
-new columns for the analysis.
+## Goal
+In this stage I fix the cities written in several ways and prepare new columns for the analysis.
 
-### Cities: preview
+## Cities: preview
 
-First, I wrote a SELECT that shows the corrected city name.
-I did not change any data yet.
+First, I wrote a SELECT that shows the corrected city name. I did not change any data yet.
 
 ```sql
 -- I am checking how the corrected city names will look.
@@ -25,9 +24,10 @@ FROM klienci;
 I show the original city next to the corrected one, so I can compare
 them. After the correction there are 10 different cities.
 
-### Cities: update
+## Cities: update
 
-The preview looks correct, so now I change the data in the table.
+The preview looked correct, so I changed the data in the table.
+
 ```sql
 -- Update: apply the same correction to the table.
 UPDATE klienci 
@@ -37,8 +37,7 @@ SET miasto= CASE
 	ELSE INITCAP(trim(miasto))
 	END;
 ```
-I did not use a WHERE condition, so the query updated all rows in the
-table, also those that were already correct.
+I did not use a WHERE condition, so the query updated all rows in the table, also those that were already correct.
 
 ```sql
 -- Check: only clean, unique city names should remain.
@@ -50,14 +49,11 @@ ORDER BY 1;
 
 After the update there are 10 different cities in the table. 
 
-This is my own database, so I can change the data directly.
-At work I would rather create a new column or a view, so I
-would keep the original data.
+This is my own database, so I can change the data directly. At work I would rather create a new column or a view, so I would keep the original data.
 
 ### Price ranges
 
-Now I checked the price range of each product. I divided the products
-into four groups: "gratis", "do 50zł", "50-200zł" and "powyżej 200zł".
+Next, I checked the price range of each product. I divided the products into four groups: "gratis", "do 50zł", "50-200zł" and "powyżej 200zł".
 
 ```sql
 SELECT nazwa, cena_katalogowa,
@@ -73,16 +69,11 @@ ORDER BY cena_katalogowa;
 
 <img width="593" height="660" alt="image" src="https://github.com/user-attachments/assets/5d65e886-33cd-4e2e-9213-a49954a3b5a4" />
 
-The free product is the coffee sample ("Próbka kawy"). The other
-products are divided into the three price ranges. The screenshot
-shows only the first rows. The most expensive products are in the
-"powyżej 200zł" group.
+The free product is the coffee sample ("Próbka kawy"). The other products are divided into the three price ranges. The screenshot shows only the first rows. The most expensive products are in the "powyżej 200zł" group.
 
-### Dates
+## Dates
 
-Now I prepared date columns for the analysis. For each order I show
-the year, the month and the day of the week. For each customer I
-calculate how many days they have been with us on 31 December 2025.
+I prepared date columns for the analysis. For each order I show the year, the month and the day of the week. For each customer I calculate how many days they have been with us on 31 December 2025.
 
 ```sql
 SELECT zamowienie_id, data_zamowienia,
@@ -103,9 +94,11 @@ WHERE data_rejestracji IS NOT NULL;
 
 <img width="676" height="572" alt="image" src="https://github.com/user-attachments/assets/13adf2af-1f71-4e5e-8249-fe203fa6f401" />
 
-### Text
+This shows how long each customer has been with the shop. It can help to compare new and loyal customers.
 
-Now I checked the customer emails. For each customer I show the email
+## Text
+
+Next, I checked the customer emails. For each customer I showed the email
 in lower case and only the domain.
 
 ```sql
@@ -116,12 +109,14 @@ SELECT email,
 	   SPLIT_PART(LOWER(email),'@',2) AS domena
 FROM klienci;
 ```
+
 <img width="707" height="590" alt="image" src="https://github.com/user-attachments/assets/a1f1678f-84cb-4963-ac11-e12914149e8a" />
 
+The domain shows which email providers our customers use. It also makes it easy to find the test accounts ('ziarno.test')
 
-### Numbers
+## Numbers
 
-Now I calculated the price of each product after a 10% discount.
+I calculated the price of each product after a 10% discount.
 
 ```sql
 -- I use ROUND to round the result to 2 decimal places (grosze).
@@ -131,9 +126,8 @@ FROM produkty;
 
 <img width="840" height="588" alt="image" src="https://github.com/user-attachments/assets/5dd146f8-2bf7-40bc-b8db-c6a674e89ecb" />
 
+This shows how the prices would look during a 10% sale.
 
-### Summary of Stage 4
+## Summary
 
-I cleaned the city names (10 different cities now) and prepared new
-columns for the analysis: price ranges, date parts, customer
-tenure, email domains and prices after a 10% discount.
+I cleaned the city names (10 different cities now) and prepared new columns for the analysis: price ranges, date parts, customer tenure, email domains and prices after a 10% discount.
