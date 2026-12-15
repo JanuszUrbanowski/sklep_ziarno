@@ -87,6 +87,7 @@ WHERE k.zgoda_marketingowa
 		AND z.data_zamowienia < DATE '2026-01-01'
 		);
 ```
+
 <img width="227" height="82" alt="image" src="https://github.com/user-attachments/assets/a2645298-0f8b-458d-95f7-b7944e810655" />
 
 451 customers meet all three conditions. Marta can send the "Wracamy" campaign to them.
@@ -112,8 +113,6 @@ WHERE z.status='zrealizowane'
 GROUP BY 1,2;
 ```
 
-<img width="546" height="460" alt="image" src="https://github.com/user-attachments/assets/ca6aa712-c1eb-43d7-9712-24f3370305ef" />
-
 To check the view, I selected all rows from it.
 
 ```sql
@@ -128,3 +127,6 @@ The view has 120 rows: 24 months (2024–2025) × 5 categories.
 
 
 ## Summary
+- **KAWA30:** customers from the KAWA30 campaign come back about three times less often than other new customers (6.5% vs 20.4%). The campaign brought new customers, but most of them did not stay.
+- **"Wracamy" campaign:** 451 regular customers with marketing consent stopped buying in the last 180 days of 2025. They are the target group for the campaign.
+- **Sales view:** the view v_sprzedaz_miesieczna has monthly revenue by category for 2024–2025 (120 rows). It uses the same revenue definition as Stage 6 and is ready to be used for the dashboard.
