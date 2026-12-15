@@ -36,9 +36,9 @@ The 'zamowienia'  table has no order value column. Revenue is calculated from 'p
 - Stage 4 – cleaning the data [details](docs/stage4.md)
 
 **Analysis**
-- Stage 5 – calculating first statistics
-- Stage 6 – joining tables and answering questions 1–4
-- Stage 7 – answering questions 5–6 and creating a view for the sales dashboard (question 7)
+- Stage 5 – calculating first statistics [details](docs/stage5.md)
+- Stage 6 – joining tables and answering questions 1–4 [details](docs/stage6.md)
+- Stage 7 – answering questions 5–6 and creating a view for the sales dashboard (question 7) [details](docs/stage7.md)
 
 **Summary**
 - Stage 8 – validating the results and writing a summary for the Head of E-commerce
