@@ -19,6 +19,8 @@ ORDER BY cena_katalogowa DESC;
 
 ## Question 5 – Do KAWA30 customers come back?
 
+Do customers from the KAWA30 campaign come back to us?
+
 I compared new customers whose first order was placed in September or October 2025: those who used the KAWA30 code in their first order and those who did not.
 
 I used MIN(data_zamowienia) to find the first order of each customer, because the first order is the one with the earliest date. I used HAVING for the date condition, because an aggregate function cannot be used in WHERE. The subquery only gives the date of the first order, not the order itself. To check if the first order had the KAWA30 code, I joined the result back to zamowienia by customer and date. This way I found that order and could read its discount code.
@@ -28,7 +30,13 @@ SELECT
 	  CASE WHEN z.kod_rabatowy='KAWA30' THEN 'KAWA30'
 					  ELSE 'bez KAWA30'
 					  END AS grupa,
-					  COUNT(*) AS klienci
+					  COUNT(*) AS klienci,
+					  COUNT(*) FILTER (WHERE(
+        					SELECT COUNT(*)
+        					FROM zamowienia AS z2
+        					WHERE z2.klient_id = pz.klient_id
+          					  AND z2.status = 'zrealizowane'
+    					) > 1) AS powracajacy
 FROM
 (
 	SELECT k.klient_id, k.imie, k.nazwisko, MIN(data_zamowienia) AS pierwsze_zamowienie
@@ -45,9 +53,14 @@ GROUP BY CASE WHEN z.kod_rabatowy = 'KAWA30' THEN 'KAWA30'
               ELSE 'bez KAWA30'
          END;
 ```
-<img width="315" height="92" alt="image" src="https://github.com/user-attachments/assets/64e3713e-3977-4ec0-a1d5-d1a158738d42" />
+
+<img width="502" height="101" alt="image" src="https://github.com/user-attachments/assets/7426dd87-b434-4b13-965d-8980836414b2" />
+
+Only 10 of 154 KAWA30 customers (about 6.5%) came back, compared to 112 of 548 customers without the code (about 20.4%). Customers from the KAWA30 campaign come back about three times less often.
 
 ## Question 6 – "Wracamy" campaign
+
+How many regular customers stopped buying?
 
 I looked for customers who meet three conditions:
 - they agreed to marketing emails,
@@ -80,6 +93,8 @@ WHERE k.zgoda_marketingowa
 
 ## Question 7 – Monthly sales view
 
+In the end, I want a dashboard with monthly sales by category.
+
 I created a view with three columns: month, category and revenue. I used a view instead of a normal query, because a dashboard can read from it at any time and always get current data. The revenue definition (completed orders, no test accounts) is saved in one place, so every report built on this view uses the same numbers as Stage 6.
 
 ```sql
@@ -109,4 +124,7 @@ ORDER BY miesiac, przychod DESC;
 
 <img width="556" height="428" alt="image" src="https://github.com/user-attachments/assets/7f2170c4-0b10-4bc0-b142-1866e38acad0" />
 
+The view has 120 rows: 24 months (2024–2025) × 5 categories.
 
+
+## Summary
