@@ -363,6 +363,18 @@ AND p.cena > 0
 GROUP BY pro.kategoria
 ORDER BY proc_zwrotow DESC;
 
+SELECT zw.powod,
+       COUNT(*) AS liczba_zwrotow,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS procent
+FROM zwroty AS zw
+JOIN produkty AS p ON p.produkt_id = zw.produkt_id
+JOIN zamowienia AS z ON z.zamowienie_id = zw.zamowienie_id
+JOIN klienci AS k ON k.klient_id = z.klient_id
+WHERE p.kategoria = 'Ekspresy'
+  AND z.status = 'zrealizowane'
+  AND k.email NOT LIKE '%@ziarno.test'
+GROUP BY zw.powod
+ORDER BY liczba_zwrotow DESC;
 
 SELECT p.produkt_id, p.nazwa
 FROM produkty AS p
