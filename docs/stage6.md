@@ -99,6 +99,25 @@ ORDER BY proc_zwrotow DESC;
 
 Ekspresy have by far the highest return rate: 334 of 2,480 items (13.5%) were returned. This is four times more than Akcesoria (3.3%) and about ten times more than coffee and tea (1.1–1.3%). This matters, because Ekspresy are also the second-largest category by revenue in 2025.
 
+```sql
+SELECT zw.powod,
+       COUNT(*) AS liczba_zwrotow,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS procent
+FROM zwroty AS zw
+JOIN produkty AS p ON p.produkt_id = zw.produkt_id
+JOIN zamowienia AS z ON z.zamowienie_id = zw.zamowienie_id
+JOIN klienci AS k ON k.klient_id = z.klient_id
+WHERE p.kategoria = 'Ekspresy'
+  AND z.status = 'zrealizowane'
+  AND k.email NOT LIKE '%@ziarno.test'
+GROUP BY zw.powod
+ORDER BY liczba_zwrotow DESC;
+```
+
+<img width="462" height="111" alt="image" src="https://github.com/user-attachments/assets/0550b211-333a-4dfd-8738-b9161e878e36" />
+
+Almost half of the returned coffee machines (47%) were damaged in transport, and 30% had a factory defect. Together, more than three quarters of returns were caused by delivery or product quality, not by the customer's choice.
+
 ## Products without sales
 
 I checked which products never appeared in any order item.
