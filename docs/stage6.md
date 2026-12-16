@@ -77,7 +77,7 @@ LIMIT 10;
 
 The best customer is Szymon Szymański from Gdańsk, who spent 8,075.40 zł in 2025.
 
-Question 4: Which categories have the most returns, and why?
+## Question 4: Which categories have the most returns, and why?
 For each category, I calculated how many items were sold, how many were returned and what percentage that is.
 ```sql
 SELECT pro.kategoria AS kategoria,
