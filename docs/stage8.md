@@ -1,7 +1,7 @@
 # Stage 8 - Checks and the summary note
 
 ## Goal
-
+Before sending any numbers to the Head of E-commerce, I checked if they are correct. Then I wrote a short summary note with the main results and recommendations.
 
 ## Check 1 – Number of rows in the view
 
@@ -14,7 +14,7 @@ The view should have one row for each month and category: 24 months x 5 categori
 SELECT count(*)
 FROM v_sprzedaz_miesieczna;
 ```
-The view has 120 rows, so month or category is missing.
+The view has 120 rows, so no month or category is missing.
 
 <img width="195" height="70" alt="image" src="https://github.com/user-attachments/assets/0704ac46-5fd9-47bf-ab6a-c65186c4e5b5" />
 
@@ -61,7 +61,7 @@ FROM klienci;
 
 <img width="392" height="71" alt="image" src="https://github.com/user-attachments/assets/99c0d039-d55c-4d5a-8ef7-f703f2aa71bf" />
 
-There are 6,057 accounts but only 6,012 unique emails. This means 45 people have two accounts. In Stage 6 and Stage 7 I counted accounts, not people, so:
+There are 6,057 accounts but only 6,012 unique emails. This means there are 45 extra accounts that belong to people who already have one. In Stage 6 and Stage 7 I counted accounts, not people, so:
 - some people could get the "Wracamy" email twice,
 - the top 10 customers could be a bit different, because one person's spending can be split between two accounts.
 
